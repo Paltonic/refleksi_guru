@@ -10,7 +10,7 @@ export default function Instructions() {
           Tekan <b>Unduh PDF</b>. File PDF akan tersimpan di HP atau laptop Anda.
         </li>
         <li>
-          Kirim file PDF itu ke WhatsApp{" "}
+          Kirim file PDF itu ke WhatsApp Erick Sensei{" "}
           <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
             {WHATSAPP.display}
           </a>
