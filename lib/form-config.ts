@@ -1,7 +1,7 @@
 // Semua teks form ada di sini. Ganti semester atau pertanyaan cukup di file ini.
 export const HEADER = {
   title: "Form Refleksi Guru",
-  level: "Junior & Senior High School",
+  level: "Primary, Junior and Senior High School",
   period: "Semester 1, Academic Year 2026/2027",
 };
 
