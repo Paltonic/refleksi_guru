@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { HEADER } from "@/lib/form-config";
+import Instructions from "./components/Instructions";
 import ReflectionForm from "./components/ReflectionForm";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
           </p>
         </div>
       </header>
+      <Instructions />
       <ReflectionForm />
       <footer>
         <b>@ Erick Sensei</b>© 2026 Nakamura School · {HEADER.title}

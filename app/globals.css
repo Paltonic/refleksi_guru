@@ -29,3 +29,14 @@ input:focus,textarea:focus{outline:0;border-color:var(--blue);background:#fff;bo
 #clear{background:#fff;color:var(--soft);border:1.5px solid var(--line)}
 footer{text-align:center;font-size:13px;color:#64748b;margin-top:36px}
 footer b{display:block;font-size:14px;font-weight:600;color:var(--blue)}
+
+.guide{background:#fff;border-radius:16px;padding:clamp(20px,4vw,30px) clamp(22px,5vw,40px);margin-bottom:24px;box-shadow:0 10px 30px #0a72b51a}
+.guide ol{margin:12px 0 18px;padding-left:22px}
+.guide li{margin:6px 0;padding-left:4px}
+.guide a{color:var(--blue);font-weight:600;white-space:nowrap}
+.note{margin:0;background:#fef3c7;color:#713f12;border-radius:10px;padding:14px 16px}
+.note b{display:block;margin-bottom:4px}
+.send{flex:1 1 100%;text-align:center}
+.send p{margin:8px 0 0;color:var(--soft);font-size:15px}
+.wa{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;background:#15803d;color:#fff;font-weight:600;text-decoration:none}
+.wa:hover{background:#166534}

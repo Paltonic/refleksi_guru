@@ -33,3 +33,12 @@ export const LABELS: Record<Field, string> = {
   improve: "Area for Improvement",
   upgrade: "Pertanyaan 3",
 };
+
+// Nomor WhatsApp penerima PDF. `link` memakai format internasional tanpa 0 atau +.
+export const WHATSAPP = { display: "0895-6111-79149", link: "62895611179149" };
+
+export function whatsappUrl(guru = ""): string {
+  const name = guru.trim().replace(/\s+/g, " ");
+  const text = `Halo, saya ${name ? `${name}, ` : ""}mau mengirim PDF Form Refleksi Guru.`;
+  return `https://wa.me/${WHATSAPP.link}?text=${encodeURIComponent(text)}`;
+}

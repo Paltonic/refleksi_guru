@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type TextareaHTMLAttributes } from "react";
-import { EMPTY, FIELDS, LABELS, QUESTIONS, type Answers, type Field } from "@/lib/form-config";
+import { EMPTY, FIELDS, LABELS, QUESTIONS, whatsappUrl, type Answers, type Field } from "@/lib/form-config";
 import { tidy, unsupported } from "@/lib/text";
 import { buildPdf } from "@/lib/build-pdf";
 
@@ -33,6 +33,7 @@ export default function ReflectionForm() {
   const [invalid, setInvalid] = useState<Field[]>([]);
   const [message, setMessage] = useState({ text: START, bad: false });
   const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
 
   // Draf tersimpan di browser guru.
   useEffect(() => {
@@ -66,6 +67,7 @@ export default function ReflectionForm() {
     onChange: (e: { target: { value: string } }) => {
       save({ ...values, [f]: e.target.value });
       setBackup(null);
+      setDone(false);
       setInvalid((list) => list.filter((x) => x !== f));
       if (message.text !== START) setMessage({ text: START, bad: false });
     },
@@ -97,7 +99,8 @@ export default function ReflectionForm() {
       a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
       setInvalid([]);
-      setMessage({ text: `PDF diunduh: ${name}`, bad: false });
+      setDone(true);
+      setMessage({ text: `PDF sudah diunduh: ${name}. Sekarang kirim file itu lewat WhatsApp.`, bad: false });
     } catch (e) {
       console.error(e);
       fail("PDF gagal dibuat. Periksa koneksi internet, lalu coba lagi.");
@@ -107,6 +110,7 @@ export default function ReflectionForm() {
   }
 
   function clearOrUndo() {
+    setDone(false);
     if (backup) {
       save(backup);
       setBackup(null);
@@ -164,6 +168,14 @@ export default function ReflectionForm() {
         <button id="clear" type="button" onClick={clearOrUndo}>
           {backup ? "Urungkan" : "Kosongkan"}
         </button>
+        {done && (
+          <div className="send">
+            <a className="wa" href={whatsappUrl(values.guru)} target="_blank" rel="noopener noreferrer">
+              Kirim lewat WhatsApp
+            </a>
+            <p>Di chat WhatsApp, lampirkan dulu file PDF yang tadi diunduh, lalu kirim.</p>
+          </div>
+        )}
       </div>
     </form>
   );
